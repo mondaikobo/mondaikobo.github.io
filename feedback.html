@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ご意見・お問い合わせ | 問題工房</title><meta name="description" content="問題工房への改善要望、不具合の報告、使い方の質問を受け付けます。"><link rel="canonical" href="https://mondaikobo.github.io/feedback.html"><link rel="icon" href="img/favicon.png?v=23"><link rel="stylesheet" href="growth.css"><script src="feedback-config.js" defer></script><script src="feedback.js" defer></script></head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="./"><img src="img/icon.png?v=23" width="40" height="40" alt="">問題工房</a><nav aria-label="メインメニュー"><a href="./#features">機能</a><a href="./#demo">体験</a><a href="./#faq">よくある質問</a></nav><a class="button nav-cta" href="./">トップへ</a></div></header>
+<main class="feedback-main"><div class="shell feedback-shell">
+ <div class="feedback-intro"><h1>ご意見・お問い合わせ</h1><p>問題工房へのご意見をお聞かせください。</p></div>
+ <div class="feedback-card" id="feedback-card">
+  <div class="feedback-steps" aria-label="入力の流れ"><span id="step-input" aria-current="step">1. 入力</span><span aria-hidden="true">→</span><span id="step-review">2. 確認</span><span aria-hidden="true">→</span><span id="step-done">3. 完了</span></div>
+  <p id="feedback-preview" class="feedback-preview" hidden>プレビュー中 · 送信準備中</p>
+  <form id="feedback-form" method="post">
+   <fieldset class="feedback-fieldset category-field"><legend>お問い合わせの種類 <span class="required-label">必須</span></legend>
+    <div class="feedback-options">
+     <label><input type="radio" name="category" value="機能の要望" required><strong>機能の要望</strong></label>
+     <label><input type="radio" name="category" value="不具合の報告" required><strong>不具合の報告</strong></label>
+     <label><input type="radio" name="category" value="デザイン・使い勝手" required><strong>UI・使い勝手</strong></label>
+     <label><input type="radio" name="category" value="使い方・質問" required><strong>使い方・質問</strong></label>
+     <label><input type="radio" name="category" value="感想・その他" required><strong>感想・その他</strong></label>
+    </div>
+   </fieldset>
+   <div class="feedback-fieldset"><div class="field-heading"><label for="feedback-message">お問い合わせ内容 <span class="required-label">必須</span></label><span id="feedback-count" class="feedback-count" aria-live="polite">0 / 2,000文字</span></div><textarea id="feedback-message" name="message" rows="5" maxlength="2000" required placeholder="ご意見やご質問を入力してください。"></textarea></div>
+   <div class="feedback-fieldset"><label for="feedback-email">メールアドレス <span class="required-label">必須</span></label><input id="feedback-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" placeholder="example@example.com"></div>
+   <details class="feedback-extra" id="feedback-extra"><summary>端末・アプリのバージョン <span class="optional-label">任意</span></summary><div class="feedback-extra-fields"><div class="feedback-fieldset"><label for="feedback-device">使用している端末</label><select id="feedback-device" name="device"><option value="">選択してください</option><option>iPhone</option><option>iPad</option><option>Mac</option><option>複数の端末</option><option>まだ使用していない</option><option>その他</option></select></div><div class="feedback-fieldset"><label for="feedback-version">アプリのバージョン</label><input id="feedback-version" name="version" type="text" placeholder="例 1.0" maxlength="50"></div></div></details>
+   <input class="feedback-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="feedback-disclosure compact-disclosure"><p>入力内容は問い合わせ対応・問題工房の改善に使用します。<br>送信にはFormspreeを利用します（国外で処理される場合があります）。</p><a href="privacy.html#website-contact">個人情報の取り扱い</a></div>
+   <div class="feedback-actions"><button class="button primary" type="submit" id="feedback-review-button" disabled>内容を確認する →</button></div><noscript><p>入力内容の確認にはJavaScriptが必要です。</p></noscript>
+  </form>
+  <section id="feedback-review" hidden><h2 tabindex="-1" id="review-heading">入力内容の確認</h2><p class="feedback-review-intro">内容に間違いがないかご確認ください。</p><dl class="feedback-summary" id="feedback-summary"></dl><p id="feedback-send-note" class="feedback-disclosure" role="status"></p><div class="feedback-actions"><button type="button" class="button outline" id="feedback-back">← 修正する</button><button type="button" class="button primary" id="feedback-send" disabled>送信する</button></div><p id="feedback-error" class="feedback-error" role="alert" hidden></p></section>
+  <section id="feedback-success" hidden class="feedback-success"><span class="feedback-success-icon" aria-hidden="true">✓</span><h2 tabindex="-1" id="success-heading">ご意見を受け付けました。</h2><p>問題工房をご利用いただきありがとうございます。いただいた内容は今後の改善に活かします。</p><a class="button primary" href="./">トップページへ</a></section>
+ </div>
+ <p class="feedback-bottom">アプリについてよくある質問は、<a href="./#faq">こちらから</a>ご確認いただけます。</p>
+</div></main>
+<footer class="footer"><div class="shell"><a class="brand" href="./"><img src="img/icon.png?v=23" width="32" height="32" alt="">問題工房</a><nav aria-label="フッターメニュー"><a href="manual.html">使い方</a><a href="download.html">ダウンロード</a><a href="privacy.html">プライバシーポリシー</a></nav><p>© 2026 問題工房</p></div></footer>
+</body></html>
