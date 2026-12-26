@@ -77,9 +77,9 @@ if (dialog) {
 
 // ---- 入手方法を選ぶ問題 ----
 const places = {
-  iphone: { name: 'iPhone', store: 'iphone', image: 'iphone-02-home.png', phone: true, text: 'App Storeから入手します。移動中の一問一答に。', needs: 'iOS 18以降' },
-  ipad: { name: 'iPad', store: 'ipad', image: 'ipad-04-study-split.png', text: 'App Storeから入手します。問題と資料を左右に並べて解けます。', needs: 'iPadOS 18以降' },
-  'mac-store': { name: 'Mac', store: 'macStore', image: 'mac-09-review.png', text: 'App Storeから入手します。更新も購入も、App Storeの中で済みます。', needs: 'macOS 15以降' }
+  iphone: { name: 'iPhone', store: 'iphone', image: 'iphone-02-home.png', phone: true, text: 'App Storeで配信します。移動中の一問一答に。', needs: 'iOS 18以降' },
+  ipad: { name: 'iPad', store: 'ipad', image: 'ipad-04-study-split.png', text: 'App Storeで配信します。問題と資料を左右に並べて解けます。', needs: 'iPadOS 18以降' },
+  'mac-store': { name: 'Mac', store: 'macStore', image: 'mac-09-review.png', text: 'App Storeで配信します。更新も購入も、App Storeの中で済みます。', needs: 'macOS 15以降' }
 };
 const chooser = $('#chooser');
 if (chooser) {
@@ -90,7 +90,7 @@ if (chooser) {
     for (const b of picks) { const on = b.dataset.place === id; b.classList.toggle('ok', on); b.setAttribute('aria-pressed', on); $('i', b).textContent = on ? '✓' : 'ABCD'[picks.indexOf(b)]; }
     const row = (a, b) => el('div', { className: 'app-row' }, el('dt', { textContent: a }), el('dd', { textContent: b }));
     const answer = el('div', { className: 'answer' }, verdict(true, '答え ' + letter), el('p', { textContent: place.text }),
-      el('dl', {}, row('お試し', '14日間無料'), row('そのあと', '¥1,000 買い切り'), row('必要なもの', place.needs)));
+      el('dl', {}, row('お試し', '14日間無料'), row('そのあと', '1,000円（税込）の買い切り'), row('必要なもの', place.needs)));
     $('.result', chooser).replaceChildren(answer);
     const shot = $('.shot', chooser);
     shot.className = 'shot' + (place.phone ? ' phone' : '');
@@ -98,7 +98,7 @@ if (chooser) {
     $('.side-bar', chooser).replaceChildren(place.name + '版', el('span', { textContent: '実際の画面' }));
     $('.foot-row > span', chooser).textContent = place.name;
     const get = $('.key', chooser);
-    get.replaceChildren('App Storeで入手', ...(url ? [] : [el('small', { textContent: '準備中' })]));
+    get.replaceChildren(...(url ? ['App Storeで入手'] : ['App Storeで配信予定', el('small', { textContent: '準備中' })]));
     if (url) { get.href = url; get.removeAttribute('aria-disabled'); } else { get.removeAttribute('href'); get.setAttribute('aria-disabled', 'true'); }
     if (move) reveal(answer);
   };
